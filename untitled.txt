@@ -1,0 +1,4123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP VideoHub - প্রিমিয়াম গ্রুপ কিনুন</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-dark: #141414;
+            --netflix-card: #2F2F2F;
+            --netflix-text: #FFFFFF;
+            --netflix-gray: #808080;
+            --accent: #FF6B8B<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP VideoHub - প্রিমিয়াম গ্রুপ কিনুন</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-dark: #141414;
+            --netflix-card: #2F2F2F;
+            --netflix-text: #FFFFFF;
+            --netflix-gray: #808080;
+            --accent: #FF6B8B;
+            --gold: #FFD700;
+            --green: #00C851;
+            --blue: #007BFF;
+            --purple: #8E44AD;
+            --orange: #FF9800;
+            --bg-color: #141414;
+            --card-color: #2F2F2F;
+            --text-color: #FFFFFF;
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f5f5f5;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --netflix-dark: #f5f5f5;
+            --netflix-card: #ffffff;
+            --netflix-text: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            transition: var(--transition);
+        }
+        
+        /* হেডার */
+        .header {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            padding: 20px 5%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .theme-toggle, .search-toggle, .translate-toggle, .status-toggle {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover, .search-toggle:hover, .translate-toggle:hover, .status-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--netflix-red);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tagline {
+            color: var(--netflix-gray);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* ভাষা ট্রান্সলেটর */
+        .translator-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--card-color);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            width: 300px;
+        }
+        
+        .translator-container.active {
+            display: block;
+        }
+        
+        .translator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .translator-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .translator-close {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .translator-input, .translator-output {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            margin-bottom: 10px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .translator-button {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+        
+        .translator-button:hover {
+            background: #F40612;
+        }
+        
+        /* পেমেন্ট স্ট্যাটাস চেকার */
+        .status-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--card-color);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            width: 350px;
+        }
+        
+        .status-container.active {
+            display: block;
+        }
+        
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .status-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .status-close {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .status-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .status-button {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            margin-bottom: 15px;
+        }
+        
+        .status-button:hover {
+            background: #F40612;
+        }
+        
+        .status-result {
+            display: none;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .status-result.pending {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+        }
+        
+        .status-result.approved {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+        }
+        
+        .status-result.rejected {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+        
+        .status-details {
+            margin-top: 15px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        
+        .status-details p {
+            margin-bottom: 8px;
+        }
+        
+        /* সার্চ বক্স */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: none;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--netflix-red);
+        }
+        
+        /* সাপোর্ট বাটন */
+        .support-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        
+        .support-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* প্রিমিয়াম গ্রুপ সেকশন */
+        .premium-section {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 40px 5%;
+            text-align: center;
+            margin: 30px 0;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: pulse 4s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        
+        .premium-title {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+            position: relative;
+        }
+        
+        .premium-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .premium-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            width: 150px;
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .feature-text {
+            font-size: 0.9rem;
+        }
+        
+        .contact-info {
+            margin-top: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .telegram-id {
+            background: linear-gradient(135deg, #0088cc, #00a8ff);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        /* প্রোগ্রেস ইন্ডিকেটর */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 10px;
+        }
+        
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--netflix-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .progress-step.active {
+            background: var(--netflix-red);
+        }
+        
+        .progress-step.completed {
+            background: var(--green);
+        }
+        
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 50px;
+            height: 2px;
+            background: var(--netflix-gray);
+            transform: translateY(-50%);
+        }
+        
+        .progress-step:last-child::after {
+            display: none;
+        }
+        
+        .progress-step.completed::after {
+            background: var(--green);
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+        
+        /* বিদেশ থেকে পেমেন্ট সতর্কতা */
+        .foreign-payment-notice {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: center;
+            border-left: 5px solid #ff3838;
+        }
+        
+        .foreign-payment-notice h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .foreign-payment-notice p {
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        /* গ্রুপ ক্যাটাগরি সেকশন */
+        .categories-section {
+            padding: 30px 5%;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            border-left: 4px solid var(--netflix-red);
+            padding-left: 10px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-card {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--netflix-red);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .category-card.selected {
+            border-color: var(--green);
+            box-shadow: 0 0 15px rgba(0,200,81,0.5);
+        }
+        
+        .category-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .category-content {
+            padding: 12px;
+        }
+        
+        .category-title {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .category-price {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .category-description {
+            color: var(--netflix-gray);
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .select-btn {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .select-btn:hover {
+            background: #F40612;
+        }
+        
+        .select-btn.selected {
+            background: var(--green);
+        }
+        
+        /* পেমেন্ট সেকশন */
+        .payment-section {
+            background: rgba(0,0,0,0.7);
+            padding: 30px 5%;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            display: none;
+        }
+        
+        .payment-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-align: center;
+        }
+        
+        .selected-group {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .group-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .group-price {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .payment-method:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--green);
+            background: rgba(0,200,81,0.1);
+        }
+        
+        .payment-method i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .payment-method.bkash i {
+            color: #E2136E;
+        }
+        
+        .payment-method.nagad i {
+            color: #F8A51F;
+        }
+        
+        .payment-method.rocket i {
+            color: #8E44AD;
+        }
+        
+        .payment-method.crypto i {
+            color: #FF9800;
+        }
+        
+        .payment-details {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-number {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .crypto-address {
+            font-size: 0.9rem;
+            word-break: break-all;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .payment-instructions {
+            color: var(--netflix-gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .transaction-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+        }
+        
+        .screenshot-upload {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border: 2px dashed var(--netflix-gray);
+        }
+        
+        .screenshot-upload h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .screenshot-upload p {
+            color: var(--netflix-gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .file-input-container {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-button {
+            background: var(--netflix-red);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .file-input-button:hover {
+            background: #F40612;
+        }
+        
+        .file-input-container input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: #00A844;
+        }
+        
+        /* কনফার্মেশন মোডাল */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            border: 2px solid var(--green);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background: var(--green);
+            text-align: center;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .close-modal {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* টেস্টিমোনিয়াল সেকশন */
+        .testimonials-section {
+            padding: 40px 5%;
+            background: rgba(0,0,0,0.5);
+            margin: 40px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--netflix-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--netflix-gray);
+        }
+        
+        /* FAQ সেকশন */
+        .faq-section {
+            padding: 40px 5%;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background: var(--card-color);
+        }
+        
+        .faq-question {
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+        
+        /* লোডিং স্পিনার */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--netflix-red);
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* সাপোর্ট মোডাল */
+        .support-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .support-content {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            border: 2px solid var(--blue);
+        }
+        
+        .support-header {
+            padding: 20px;
+            background: var(--blue);
+            text-align: center;
+        }
+        
+        .support-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .support-body {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .support-contact {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: var(--gold);
+        }
+        
+        .support-instructions {
+            color: var(--netflix-gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        /* রেস্পন্সিভ */
+        @media (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .categories-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .premium-title {
+                font-size: 1.8rem;
+            }
+            
+            .premium-subtitle {
+                font-size: 1rem;
+            }
+            
+            .premium-features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .feature {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .header-controls {
+                position: static;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .progress-step::after {
+                width: 30px;
+            }
+            
+            .translator-container, .status-container {
+                width: 90%;
+                right: 5%;
+            }
+        }
+        
+        /* স্ক্রলবার কাস্টমাইজ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--netflix-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--netflix-red);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- হেডার -->
+    <div class="header">
+        <div class="header-controls">
+            <button class="status-toggle" id="status-toggle">
+                <i class="fas fa-search-dollar"></i>
+            </button>
+            <button class="translate-toggle" id="translate-toggle">
+                <i class="fas fa-language"></i>
+            </button>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="search-toggle" id="search-toggle">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>VIP VideoHub</span>
+        </div>
+        <div class="tagline">এক্সক্লুসিভ কন্টেন্টের জন্য প্রিমিয়াম গ্রুপ কিনুন</div>
+    </div>
+    
+    <!-- ভাষা ট্রান্সলেটর -->
+    <div class="translator-container" id="translator-container">
+        <div class="translator-header">
+            <div class="translator-title">বাংলা - ইংরেজি ট্রান্সলেটর</div>
+            <button class="translator-close" id="translator-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <textarea class="translator-input" id="translator-input" placeholder="টেক্সট লিখুন..."></textarea>
+        <button class="translator-button" id="translate-btn">ট্রান্সলেট করুন</button>
+        <textarea class="translator-output" id="translator-output" placeholder="ট্রান্সলেশন এখানে দেখানো হবে..." readonly></textarea>
+    </div>
+    
+    <!-- পেমেন্ট স্ট্যাটাস চেকার -->
+    <div class="status-container" id="status-container">
+        <div class="status-header">
+            <div class="status-title">পেমেন্ট স্ট্যাটাস চেক করুন</div>
+            <button class="status-close" id="status-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <input type="text" class="status-input" id="status-input" placeholder="ট্রানজেকশন আইডি লিখুন...">
+        <button class="status-button" id="status-button">স্ট্যাটাস চেক করুন</button>
+        <div class="status-result" id="status-result">
+            <div id="status-message"></div>
+            <div class="status-details" id="status-details"></div>
+        </div>
+    </div>
+    
+    <!-- সার্চ বক্স -->
+    <div class="search-container" id="search-container">
+        <input type="text" class="search-box" id="search-box" placeholder="গ্রুপ খুঁজুন...">
+    </div>
+    
+    <!-- প্রিমিয়াম সেকশন -->
+    <div class="premium-section">
+        <h2 class="premium-title">প্রিমিয়াম গ্রুপ কিনুন</h2>
+        <p class="premium-subtitle">লাইফটাইম এক্সেস সহ VIP গ্রুপে জয়েন করুন এবং সমস্ত এক্সক্লুসিভ কন্টেন্ট উপভোগ করুন</p>
+        
+        <div class="premium-features">
+            <div class="feature">
+                <i class="fas fa-unlock"></i>
+                <div class="feature-text">সমস্ত লকড কন্টেন্ট আনলকড</div>
+            </div>
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <div class="feature-text">অ্যাড-ফ্রি এক্সপেরিয়েন্স</div>
+            </div>
+            <div class="feature">
+                <i class="fas fa-infinity"></i>
+                <div class="feature-text">লাইফটাইম এক্সেস</div>
+            </div>
+            <div class="feature">
+                <i class="fas fa-star"></i>
+                <div class="feature-text">VIP প্রিয়োরিটি সাপোর্ট</div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <p>গ্রুপ সিলেক্ট করে পেমেন্ট সম্পন্ন করুন</p>
+            <div class="telegram-id">@PremiumSeller</div>
+            <p style="margin-top: 15px; font-size: 1rem; color: var(--gold);">
+                <i class="fas fa-check-circle"></i> প্রিমিয়াম + VIP + লাইফটাইম এক্সেস
+            </p>
+        </div>
+    </div>
+    
+    <!-- প্রোগ্রেস ইন্ডিকেটর -->
+    <div class="progress-indicator" id="progress-indicator">
+        <div class="progress-step active" id="step-1">
+            <span>1</span>
+            <div class="step-label">গ্রুপ সিলেক্ট</div>
+        </div>
+        <div class="progress-step" id="step-2">
+            <span>2</span>
+            <div class="step-label">পেমেন্ট</div>
+        </div>
+        <div class="progress-step" id="step-3">
+            <span>3</span>
+            <div class="step-label">কনফার্ম</div>
+        </div>
+    </div>
+    
+    <!-- বিদেশ থেকে পেমেন্টের জন্য নির্দেশিকা -->
+    <div class="foreign-payment-notice">
+        <h3><i class="fas fa-globe-americas"></i> বিদেশ থেকে পেমেন্ট করছেন?</h3>
+        <p>বিদেশ থেকে টাকা পাঠালে ট্রানজেকশন আইডি পাওয়া যায় না। সেক্ষেত্রে পেমেন্টের স্ক্রিনশট আপলোড করুন।</p>
+    </div>
+    
+    <!-- গ্রুপ ক্যাটাগরি সেকশন -->
+    <div class="categories-section">
+        <h2 class="section-title">প্রিমিয়াম গ্রুপ সিলেক্ট করুন</h2>
+        <div class="categories-grid" id="categories-grid">
+            <!-- ক্যাটাগরি কার্ডগুলি এখানে জেনারেট হবে -->
+        </div>
+    </div>
+    
+    <!-- পেমেন্ট সেকশন -->
+    <div class="payment-section" id="payment-section">
+        <h2 class="payment-title">পেমেন্ট সম্পন্ন করুন</h2>
+        
+        <div class="selected-group">
+            <div class="group-info">
+                <h3 id="selected-group-name">গ্রুপ নাম</h3>
+                <div class="group-price" id="selected-group-price">৳ 0</div>
+            </div>
+            <button class="select-btn" id="change-group-btn">গ্রুপ পরিবর্তন</button>
+        </div>
+        
+        <h3 style="margin-bottom: 15px;">পেমেন্ট মেথড সিলেক্ট করুন</h3>
+        <div class="payment-methods">
+            <div class="payment-method bkash" data-method="bkash">
+                <i class="fas fa-mobile-alt"></i>
+                <div>বিকাশ</div>
+            </div>
+            <div class="payment-method nagad" data-method="nagad">
+                <i class="fas fa-wallet"></i>
+                <div>নগদ</div>
+            </div>
+            <div class="payment-method rocket" data-method="rocket">
+                <i class="fas fa-rocket"></i>
+                <div>রকেট</div>
+            </div>
+            <div class="payment-method crypto" data-method="crypto">
+                <i class="fab fa-bitcoin"></i>
+                <div>Crypto</div>
+            </div>
+        </div>
+        
+        <div class="payment-details" id="payment-details">
+            <div class="payment-number" id="payment-number">01XXXXXXXXX</div>
+            <div class="crypto-address" id="crypto-address" style="display: none;">
+                USDT (TRC20): Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            </div>
+            <div class="payment-instructions" id="payment-instructions">
+                উপরের নাম্বারে সেন্ড মানি অপশন দিয়ে টাকা পাঠান। ট্রানজেকশন আইডি নিচের ফর্মে সাবমিট করুন।
+            </div>
+            
+            <form class="transaction-form" id="transaction-form">
+                <div class="form-group">
+                    <label for="telegram-username">আপনার টেলিগ্রাম ইউজারনেম (@username)</label>
+                    <input type="text" id="telegram-username" placeholder="@username" required>
+                    <small style="color: var(--netflix-gray);">পেমেন্ট কনফার্ম হলে 10-20 মিনিটের মধ্যে এই আইডিতে গ্রুপ লিঙ্ক পাঠানো হবে</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transaction-id">ট্রানজেকশন আইডি (Transaction ID)</label>
+                    <input type="text" id="transaction-id" placeholder="TX123456789">
+                    <small style="color: var(--netflix-gray);">বিদেশ থেকে পাঠালে এটি খালি রাখুন</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sender-number">আপনার নাম্বার (যেখান থেকে পাঠিয়েছেন)</label>
+                    <input type="text" id="sender-number" placeholder="01XXXXXXXXX">
+                </div>
+                
+                <!-- স্ক্রিনশট আপলোড সেকশন -->
+                <div class="screenshot-upload">
+                    <h4><i class="fas fa-camera"></i> বিদেশ থেকে পেমেন্ট করছেন?</h4>
+                    <p>বিদেশ থেকে টাকা পাঠালে ট্রানজেকশন আইডি পাওয়া যায় না। সেক্ষেত্রে পেমেন্টের স্ক্রিনশট আপলোড করুন।</p>
+                    <div class="file-input-container">
+                        <div class="file-input-button">স্ক্রিনশট আপলোড করুন</div>
+                        <input type="file" id="screenshot" accept="image/*">
+                    </div>
+                    <small id="file-name" style="color: var(--netflix-gray); margin-top: 5px; display: block;">কোন ফাইল সিলেক্ট করা হয়নি</small>
+                </div>
+                
+                <button type="submit" class="submit-btn">ট্রানজেকশন কনফার্ম করুন</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- টেস্টিমোনিয়াল সেকশন -->
+    <div class="testimonials-section">
+        <h2 class="section-title">গ্রাহকদের রিভিউ</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">ভালো সার্ভিস, খুব দ্রুত গ্রুপে এড করা হয়েছে। কন্টেন্টগুলোও খুব হাই কোয়ালিটির।</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div class="author-info">
+                        <h4>রাকিব হাসান</h4>
+                        <p>প্রিমিয়াম মুভি গ্রুপ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">বিদেশ থেকে পেমেন্ট করেছি, স্ক্রিনশট আপলোড করার পর ১২ ঘন্টার মধ্যে গ্রুপে এড করা হয়েছে।</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>সাবরিনা আক্তার</h4>
+                        <p>VIP সিরিজ গ্রুপ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">সাপোর্ট খুব ভালো, যেকোনো সমস্যায় সাথে সাথে সাহায্য করে। রিকমেন্ডেড!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div class="author-info">
+                        <h4>আরিফুল ইসলাম</h4>
+                        <p>ক্রিকেট গ্রুপ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ সেকশন -->
+    <div class="faq-section">
+        <h2 class="section-title">সাধারণ প্রশ্নোত্তর</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>গ্রুপে জয়েন হতে কত সময় লাগে?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>পেমেন্ট ভেরিফিকেশনের পর ১০-২০ মিনিটের মধ্যে আপনাকে গ্রুপে এড করা হবে।</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>গ্রুপের এক্সেস কতদিন থাকবে?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>আমাদের সব গ্রুপ লাইফটাইম এক্সেস প্রদান করে। একবার জয়েন করলে চিরতরে এক্সেস পাবেন।</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>পেমেন্টের পর যদি গ্রুপে এড না করা হয়?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>এমন ক্ষেত্রে আমাদের সাপোর্টে যোগাযোগ করুন। আপনার ট্রানজেকশন আইডি দিয়ে মেসেজ করলে আমরা দ্রুত সমাধান করব।</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>কোন পেমেন্ট মেথড গ্রহণযোগ্য?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>বিকাশ, নগদ, রকেট এবং ক্রিপ্টোকারেন্সি (USDT, BTC, ETH) - এই পেমেন্ট মেথড আমরা গ্রহণ করি।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- কনফার্মেশন মোডাল -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">পেমেন্ট সাবমিট হয়েছে!</h3>
+            </div>
+            <div class="modal-body">
+                <p>আপনার পেমেন্ট সফলভাবে সাবমিট হয়েছে। আমাদের টিম ১০-২০ মিনিটের মধ্যে আপনার ট্রানজেকশন ভেরিফাই করে আপনাকে গ্রুপে এড করবে।</p>
+                <p style="margin-top: 15px; color: var(--gold);">গ্রুপ লিঙ্কটি আপনার টেলিগ্রাম আইডিতে পাঠানো হবে।</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--netflix-gray);">ধন্যবাদ!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="close-modal" id="close-modal">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- সাপোর্ট মোডাল -->
+    <div class="support-modal" id="support-modal">
+        <div class="support-content">
+            <div class="support-header">
+                <h3 class="support-title">সাপোর্টে যোগাযোগ করুন</h3>
+            </div>
+            <div class="support-body">
+                <p>যেকোনো সমস্যা বা প্রশ্নের জন্য আমাদের সাথে যোগাযোগ করুন</p>
+                <div class="support-contact">
+                    <i class="fab fa-telegram"></i> @VIPVideoHubSupport
+                </div>
+                <div class="support-contact">
+                    <i class="fas fa-phone"></i> 017XX-XXXXXX
+                </div>
+                <div class="support-instructions">
+                    আমরা ২৪ ঘন্টার মধ্যে আপনার সমস্যার সমাধান করার চেষ্টা করব। আপনার ট্রানজেকশন আইডি বা গ্রুপের নাম উল্লেখ করে মেসেজ করুন।
+                </div>
+                <button class="close-modal" id="close-support-modal">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- লোডিং স্পিনার -->
+    <div class="loading-spinner" id="loading-spinner">
+        <div class="spinner"></div>
+        <p>পেমেন্ট প্রসেস হচ্ছে...</p>
+    </div>
+    
+    <!-- সাপোর্ট বাটন -->
+    <button class="support-btn" id="support-btn">
+        <i class="fas fa-headset"></i> সাপোর্ট
+    </button>
+
+    <script>
+        // Telegram Mini App ইন্টিগ্রেশন
+        let tg = window.Telegram?.WebApp;
+        
+        // গ্রুপ ডেটাবেজ
+        let groupDatabase = [
+            {
+                id: 1,
+                name: "প্রিমিয়াম মুভি গ্রুপ",
+                price: 700,
+                image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বাংলা, ইংরেজি, হিন্দি সব মুভির এক্সেস। নতুন মুভি প্রতিদিন আপডেট। HD কualitas।"
+            },
+            {
+                id: 2,
+                name: "VIP সিরিজ গ্রুপ",
+                price: 800,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "নেটফ্লিক্স, অ্যামাজন প্রাইম, হটস্টার এর সব সিরিজ। নতুন এপিসোড দ্রুত আপডেট।"
+            },
+            {
+                id: 3,
+                name: "এনিমেশন ও কার্টুন গ্রুপ",
+                price: 500,
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বাচ্চাদের জন্য কার্টুন এবং এনিমেশন মুভি। সবার জন্য উপযোগী কন্টেন্ট।"
+            },
+            {
+                id: 4,
+                name: "ক্রিকেট ও স্পোর্টস গ্রুপ",
+                price: 900,
+                image: "https://images.unsplash.com/photo-1551524164-6ca5c3c1c2f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "লাইভ ক্রিকেট ম্যাচ, হাইলাইটস, সব স্পোর্টস ইভেন্ট। HD স্ট্রিমিং।"
+            },
+            {
+                id: 5,
+                name: "ডকুমেন্টারি গ্রুপ",
+                price: 600,
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বিশ্বের সেরা ডকুমেন্টারি ফিল্ম। শিক্ষামূলক এবং বিনোদনমূলক কন্টেন্ট।"
+            },
+            {
+                id: 6,
+                name: "কমেডি শো গ্রুপ",
+                price: 550,
+                image: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বাংলা, ইংরেজি, হিন্দি কমেডি শো। স্ট্যান্ড-আপ কমেডি এবং সিটকম।"
+            },
+            {
+                id: 7,
+                name: "হরর মুভি গ্রুপ",
+                price: 650,
+                image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বিশ্বের সেরা হরর মুভি। থ্রিলার এবং সাসপেন্স মুভি কালেকশন।"
+            },
+            {
+                id: 8,
+                name: "একশন মুভি গ্রুপ",
+                price: 750,
+                image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "হাই-অ্যাকশন মুভি কালেকশন। হলিউড, বলিউড এবং বাংলা একশন মুভি।"
+            }
+        ];
+        
+        // পেমেন্ট স্ট্যাটাস ডেটাবেজ (সিমুলেটেড)
+        let paymentStatusDatabase = {
+            "TX123456": { status: "approved", group: "প্রিমিয়াম মুভি গ্রুপ", date: "2023-10-15", amount: "৳ 700" },
+            "TX789012": { status: "pending", group: "VIP সিরিজ গ্রুপ", date: "2023-10-16", amount: "৳ 800" },
+            "TX345678": { status: "rejected", group: "ক্রিকেট ও স্পোর্টস গ্রুপ", date: "2023-10-14", amount: "৳ 900", reason: "ট্রানজেকশন আইডি মেলেনি" }
+        };
+        
+        // পেমেন্ট নাম্বার ডেটাবেজ
+        let paymentNumbers = {
+            bkash: "01712-345678",
+            nagad: "01812-345679",
+            rocket: "01912-345680",
+            crypto: "USDT (TRC20) Address"
+        };
+        
+        // ক্রিপ্টো এড্রেস
+        let cryptoAddresses = {
+            usdt: "Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            btc: "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+            eth: "0x742d35Cc6634C0532925a3b8D4a0d4a4e1a2c3d4"
+        };
+        
+        // অ্যাপ্লিকেশন স্টেট
+        let appState = {
+            selectedGroup: null,
+            selectedPaymentMethod: null,
+            currentStep: 1,
+            theme: 'dark'
+        };
+        
+        // DOM এলিমেন্টস
+        const categoriesGrid = document.getElementById('categories-grid');
+        const paymentSection = document.getElementById('payment-section');
+        const selectedGroupName = document.getElementById('selected-group-name');
+        const selectedGroupPrice = document.getElementById('selected-group-price');
+        const changeGroupBtn = document.getElementById('change-group-btn');
+        const paymentDetails = document.getElementById('payment-details');
+        const paymentNumber = document.getElementById('payment-number');
+        const cryptoAddress = document.getElementById('crypto-address');
+        const paymentInstructions = document.getElementById('payment-instructions');
+        const transactionForm = document.getElementById('transaction-form');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const closeModal = document.getElementById('close-modal');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const screenshotInput = document.getElementById('screenshot');
+        const fileNameDisplay = document.getElementById('file-name');
+        const supportBtn = document.getElementById('support-btn');
+        const supportModal = document.getElementById('support-modal');
+        const closeSupportModal = document.getElementById('close-support-modal');
+        const themeToggle = document.getElementById('theme-toggle');
+        const searchToggle = document.getElementById('search-toggle');
+        const searchContainer = document.getElementById('search-container');
+        const searchBox = document.getElementById('search-box');
+        const progressIndicator = document.getElementById('progress-indicator');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        const translateToggle = document.getElementById('translate-toggle');
+        const translatorContainer = document.getElementById('translator-container');
+        const translatorClose = document.getElementById('translator-close');
+        const translateBtn = document.getElementById('translate-btn');
+        const translatorInput = document.getElementById('translator-input');
+        const translatorOutput = document.getElementById('translator-output');
+        const statusToggle = document.getElementById('status-toggle');
+        const statusContainer = document.getElementById('status-container');
+        const statusClose = document.getElementById('status-close');
+        const statusButton = document.getElementById('status-button');
+        const statusInput = document.getElementById('status-input');
+        const statusResult = document.getElementById('status-result');
+        const statusMessage = document.getElementById('status-message');
+        const statusDetails = document.getElementById('status-details');
+        
+        // ✅ Telegram বটে ডেটা সেন্ড করার ফাংশন - আপনার API টোকেন বসানো হয়েছে
+        function sendDataToBot(data) {
+            const BOT_API_URL = 'https://api.telegram.org/bot8464311742:AAGPyVCRHlCGNrhLwIfuV3AvH1iF8ZVEpCY/sendMessage';
+            
+            const message = `
+🛒 **নতুন অর্ডার রিসিভ হয়েছে!**
+
+📁 **গ্রুপ:** ${data.group}
+💰 **দাম:** ৳ ${data.price}
+💳 **পেমেন্ট মেথড:** ${data.paymentMethod}
+👤 **টেলিগ্রাম ইউজারনেম:** ${data.telegramUsername}
+📱 **সেন্ডার নাম্বার:** ${data.senderNumber || 'N/A'}
+🆔 **ট্রানজেকশন আইডি:** ${data.transactionId || 'N/A'}
+📸 **স্ক্রিনশট:** ${data.screenshot}
+
+⏰ **টাইমস্ট্যাম্প:** ${new Date().toLocaleString('bn-BD')}
+
+✅ **দ্রষ্টব্য:** পেমেন্ট ভেরিফাই করার পর 10-20 মিনিটের মধ্যে ইউজারনেমে গ্রুপ লিঙ্ক পাঠান
+            `;
+
+            // ✅ আপনার চ্যাট আইডি এখানে বসানো হয়েছে
+            const CHAT_ID = '8384725713';
+
+            fetch(BOT_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => response.json())
+            .then(result => {
+                console.log('বটে মেসেজ পাঠানো হয়েছে:', result);
+                if (result.ok) {
+                    console.log('✅ মেসেজ সফলভাবে পাঠানো হয়েছে!');
+                } else {
+                    console.error('❌ মেসেজ পাঠাতে সমস্যা:', result);
+                }
+            })
+            .catch(error => {
+                console.error('❌ বটে মেসেজ পাঠানোর সমস্যা:', error);
+                
+                // Fallback: Telegram Mini App এর ডেটা সেন্ড
+                if (tg) {
+                    tg.sendData(JSON.stringify(data));
+                    console.log('📱 Telegram Mini App-এ ডেটা সেন্ড করা হয়েছে');
+                }
+            });
+        }
+        
+        // পেমেন্ট স্ট্যাটাস চেক করুন
+        function checkPaymentStatus() {
+            const transactionId = statusInput.value.trim();
+            
+            if (!transactionId) {
+                alert('দয়া করে ট্রানজেকশন আইডি লিখুন');
+                return;
+            }
+            
+            // সিমুলেটেড স্ট্যাটাস চেক (বাস্তবে API কল হবে)
+            const statusData = paymentStatusDatabase[transactionId];
+            
+            if (statusData) {
+                statusResult.style.display = 'block';
+                statusResult.className = 'status-result ' + statusData.status;
+                
+                let message = '';
+                let details = '';
+                
+                if (statusData.status === 'approved') {
+                    message = '<i class="fas fa-check-circle"></i> পেমেন্ট অ্যাপ্রুভড হয়েছে!';
+                    details = `
+                        <p><strong>গ্রুপ:</strong> ${statusData.group}</p>
+                        <p><strong>পরিমাণ:</strong> ${statusData.amount}</p>
+                        <p><strong>তারিখ:</strong> ${statusData.date}</p>
+                        <p><strong>স্ট্যাটাস:</strong> <span style="color: #28a745;">অ্যাপ্রুভড</span></p>
+                        <p style="margin-top: 10px; color: #28a745;">আপনাকে গ্রুপে এড করা হয়েছে। টেলিগ্রামে চেক করুন।</p>
+                    `;
+                } else if (statusData.status === 'pending') {
+                    message = '<i class="fas fa-clock"></i> পেমেন্ট পেন্ডিং আছে';
+                    details = `
+                        <p><strong>গ্রুপ:</strong> ${statusData.group}</p>
+                        <p><strong>পরিমাণ:</strong> ${statusData.amount}</p>
+                        <p><strong>তারিখ:</strong> ${statusData.date}</p>
+                        <p><strong>স্ট্যাটাস:</strong> <span style="color: #ffc107;">পেন্ডিং</span></p>
+                        <p style="margin-top: 10px; color: #ffc107;">আমাদের টিম পেমেন্ট ভেরিফাই করছে। কিছুক্ষণ অপেক্ষা করুন।</p>
+                    `;
+                } else if (statusData.status === 'rejected') {
+                    message = '<i class="fas fa-times-circle"></i> পেমেন্ট রিজেক্ট হয়েছে';
+                    details = `
+                        <p><strong>গ্রুপ:</strong> ${statusData.group}</p>
+                        <p><strong>পরিমাণ:</strong> ${statusData.amount}</p>
+                        <p><strong>তারিখ:</strong> ${statusData.date}</p>
+                        <p><strong>স্ট্যাটাস:</strong> <span style="color: #dc3545;">রিজেক্টেড</span></p>
+                        <p><strong>কারণ:</strong> ${statusData.reason}</p>
+                        <p style="margin-top: 10px; color: #dc3545;">সাপোর্টে যোগাযোগ করুন: @VIPVideoHubSupport</p>
+                    `;
+                }
+                
+                statusMessage.innerHTML = message;
+                statusDetails.innerHTML = details;
+            } else {
+                statusResult.style.display = 'block';
+                statusResult.className = 'status-result rejected';
+                statusMessage.innerHTML = '<i class="fas fa-times-circle"></i> ট্রানজেকশন আইডি পাওয়া যায়নি';
+                statusDetails.innerHTML = `
+                    <p>দয়া করে সঠিক ট্রানজেকশন আইডি লিখুন।</p>
+                    <p>যদি সমস্যা থাকে, সাপোর্টে যোগাযোগ করুন: @VIPVideoHubSupport</p>
+                `;
+            }
+        }
+        
+        // অ্যাপ্লিকেশন ইনিশিয়ালাইজেশন
+        function initApp() {
+            renderGroupCategories();
+            setupEventListeners();
+            updateProgressIndicator();
+            
+            // Telegram Mini App সেটআপ
+            if (tg) {
+                tg.expand();
+                tg.enableClosingConfirmation();
+            }
+        }
+        
+        // গ্রুপ ক্যাটাগরি রেন্ডার
+        function renderGroupCategories(filter = '') {
+            categoriesGrid.innerHTML = '';
+            
+            const filteredGroups = groupDatabase.filter(group => 
+                group.name.toLowerCase().includes(filter.toLowerCase()) ||
+                group.description.toLowerCase().includes(filter.toLowerCase())
+            );
+            
+            if (filteredGroups.length === 0) {
+                categoriesGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--netflix-gray);">কোনো গ্রুপ পাওয়া যায়নি</p>';
+                return;
+            }
+            
+            filteredGroups.forEach(group => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.setAttribute('data-group-id', group.id);
+                
+                categoryCard.innerHTML = `
+                    <img src="${group.image}" alt="${group.name}" class="category-image">
+                    <div class="category-content">
+                        <h3 class="category-title">${group.name}</h3>
+                        <div class="category-price">৳ ${group.price}</div>
+                        <p class="category-description">${group.description}</p>
+                        <button class="select-btn" data-group-id="${group.id}">সিলেক্ট করুন</button>
+                    </div>
+                `;
+                
+                categoriesGrid.appendChild(categoryCard);
+            });
+            
+            // সিলেক্ট বাটনে ইভেন্ট লিসেনার যোগ করুন
+            categoriesGrid.querySelectorAll('.select-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const groupId = parseInt(btn.getAttribute('data-group-id'));
+                    selectGroup(groupId);
+                });
+            });
+            
+            // কার্ড ক্লিক ইভেন্ট
+            categoriesGrid.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const groupId = parseInt(card.getAttribute('data-group-id'));
+                    selectGroup(groupId);
+                });
+            });
+        }
+        
+        // গ্রুপ সিলেক্ট করুন
+        function selectGroup(groupId) {
+            const group = groupDatabase.find(g => g.id === groupId);
+            if (!group) return;
+            
+            appState.selectedGroup = group;
+            appState.currentStep = 2;
+            updateProgressIndicator();
+            
+            // সব কার্ড থেকে সিলেক্টেড ক্লাস সরান
+            categoriesGrid.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // সিলেক্টেড কার্ডে ক্লাস যোগ করুন
+            const selectedCard = categoriesGrid.querySelector(`[data-group-id="${groupId}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('selected');
+                
+                // সিলেক্ট বাটন আপডেট করুন
+                const selectBtn = selectedCard.querySelector('.select-btn');
+                selectBtn.textContent = 'সিলেক্টেড';
+                selectBtn.classList.add('selected');
+            }
+            
+            // পেমেন্ট সেকশন দেখান
+            showPaymentSection();
+        }
+        
+        // পেমেন্ট সেকশন দেখান
+        function showPaymentSection() {
+            if (!appState.selectedGroup) return;
+            
+            selectedGroupName.textContent = appState.selectedGroup.name;
+            selectedGroupPrice.textContent = `৳ ${appState.selectedGroup.price}`;
+            
+            paymentSection.style.display = 'block';
+            
+            // স্ক্রল টু পেমেন্ট সেকশন
+            paymentSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // প্রোগ্রেস ইন্ডিকেটর আপডেট করুন
+        function updateProgressIndicator() {
+            // সব স্টেপ রিসেট করুন
+            [step1, step2, step3].forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // বর্তমান স্টেপ পর্যন্ত কমপ্লিট করুন
+            for (let i = 1; i <= appState.currentStep; i++) {
+                const step = document.getElementById(`step-${i}`);
+                if (i < appState.currentStep) {
+                    step.classList.add('completed');
+                } else if (i === appState.currentStep) {
+                    step.classList.add('active');
+                }
+            }
+        }
+        
+        // পেমেন্ট মেথড সিলেক্ট করুন
+        function selectPaymentMethod(method) {
+            appState.selectedPaymentMethod = method;
+            
+            // সব পেমেন্ট মেথড থেকে সিলেক্টেড ক্লাস সরান
+            paymentMethods.forEach(pm => {
+                pm.classList.remove('selected');
+            });
+            
+            // সিলেক্টেড মেথডে ক্লাস যোগ করুন
+            const selectedMethod = document.querySelector(`[data-method="${method}"]`);
+            if (selectedMethod) {
+                selectedMethod.classList.add('selected');
+            }
+            
+            // পেমেন্ট নাম্বার আপডেট করুন
+            if (method === 'crypto') {
+                paymentNumber.style.display = 'none';
+                cryptoAddress.style.display = 'block';
+                cryptoAddress.innerHTML = `
+                    <strong>USDT (TRC20):</strong> ${cryptoAddresses.usdt}<br>
+                    <strong>BTC:</strong> ${cryptoAddresses.btc}<br>
+                    <strong>ETH:</strong> ${cryptoAddresses.eth}
+                `;
+                paymentInstructions.textContent = 'উপরের ক্রিপ্টো এড্রেসে টাকা পাঠান। ট্রানজেকশন হ্যাশ নিচের ফর্মে সাবমিট করুন।';
+            } else {
+                paymentNumber.style.display = 'block';
+                cryptoAddress.style.display = 'none';
+                paymentNumber.textContent = paymentNumbers[method];
+                paymentInstructions.textContent = 'উপরের নাম্বারে সেন্ড মানি অপশন দিয়ে টাকা পাঠান। ট্রানজেকশন আইডি নিচের ফর্মে সাবমিট করুন।';
+            }
+        }
+        
+        // ট্রানজেকশন ফর্ম সাবমিট
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            
+            const telegramUsername = document.getElementById('telegram-username').value;
+            const transactionId = document.getElementById('transaction-id').value;
+            const senderNumber = document.getElementById('sender-number').value;
+            const screenshotFile = screenshotInput.files[0];
+            
+            if (!telegramUsername) {
+                alert('দয়া করে আপনার টেলিগ্রাম ইউজারনেম প্রদান করুন');
+                return;
+            }
+            
+            if (!telegramUsername.startsWith('@')) {
+                alert('দয়া করে সঠিক টেলিগ্রাম ইউজারনেম দিন (@username ফরম্যাটে)');
+                return;
+            }
+            
+            if (!transactionId && !screenshotFile && appState.selectedPaymentMethod !== 'crypto') {
+                alert('দয়া করে ট্রানজেকশন আইডি অথবা স্ক্রিনশট আপলোড করুন');
+                return;
+            }
+            
+            // লোডিং স্পিনার দেখান
+            loadingSpinner.style.display = 'flex';
+            
+            // Telegram বটে ডেটা সেন্ড করুন
+            sendDataToBot({
+                group: appState.selectedGroup.name,
+                price: appState.selectedGroup.price,
+                paymentMethod: appState.selectedPaymentMethod,
+                telegramUsername: telegramUsername,
+                transactionId: transactionId,
+                senderNumber: senderNumber,
+                screenshot: screenshotFile ? 'uploaded' : 'none'
+            });
+            
+            // সিমুলেটেড ডিলে (বাস্তবে API কল হবে)
+            setTimeout(() => {
+                loadingSpinner.style.display = 'none';
+                appState.currentStep = 3;
+                updateProgressIndicator();
+                
+                // কনফার্মেশন মোডাল দেখান
+                confirmationModal.style.display = 'flex';
+                
+                // ফর্ম রিসেট করুন
+                transactionForm.reset();
+                fileNameDisplay.textContent = 'কোন ফাইল সিলেক্ট করা হয়নি';
+            }, 2000);
+        }
+        
+        // ট্রান্সলেটর ফাংশন
+        function translateText() {
+            const text = translatorInput.value.trim();
+            if (!text) {
+                translatorOutput.value = 'দয়া করে টেক্সট লিখুন...';
+                return;
+            }
+            
+            // সিমুলেটেড ট্রান্সলেশন (বাস্তবে API ব্যবহার করবেন)
+            const isBangla = /[অ-হ]/.test(text);
+            
+            if (isBangla) {
+                // বাংলা থেকে ইংরেজি ট্রান্সলেশন (সিমুলেটেড)
+                translatorOutput.value = 'Translation: ' + text + ' (This is a simulated translation)';
+            } else {
+                // ইংরেজি থেকে বাংলা ট্রান্সলেশন (সিমুলেটেড)
+                translatorOutput.value = 'ট্রান্সলেশন: ' + text + ' (এটি একটি সিমুলেটেড ট্রান্সলেশন)';
+            }
+        }
+        
+        // থিম টগল করুন
+        function toggleTheme() {
+            appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', appState.theme);
+            
+            // আইকন আপডেট করুন
+            const themeIcon = themeToggle.querySelector('i');
+            themeIcon.className = appState.theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            
+            // লোকাল স্টোরেজে সেভ করুন
+            localStorage.setItem('theme', appState.theme);
+        }
+        
+        // ট্রান্সলেটর টগল করুন
+        function toggleTranslator() {
+            translatorContainer.classList.toggle('active');
+        }
+        
+        // পেমেন্ট স্ট্যাটাস চেকার টগল করুন
+        function toggleStatusChecker() {
+            statusContainer.classList.toggle('active');
+        }
+        
+        // সার্চ টগল করুন
+        function toggleSearch() {
+            searchContainer.style.display = searchContainer.style.display === 'block' ? 'none' : 'block';
+            
+            if (searchContainer.style.display === 'block') {
+                searchBox.focus();
+            }
+        }
+        
+        // FAQ টগল করুন
+        function toggleFAQ(answer) {
+            answer.classList.toggle('active');
+            
+            const icon = answer.previousElementSibling.querySelector('i');
+            icon.className = answer.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+        }
+        
+        // সাপোর্ট মোডাল খুলুন
+        function openSupportModal() {
+            supportModal.style.display = 'flex';
+        }
+        
+        // ইভেন্ট লিসেনার সেটআপ
+        function setupEventListeners() {
+            // গ্রুপ পরিবর্তন বাটন
+            changeGroupBtn.addEventListener('click', () => {
+                paymentSection.style.display = 'none';
+                appState.currentStep = 1;
+                updateProgressIndicator();
+                
+                // সব কার্ড থেকে সিলেক্টেড ক্লাস সরান
+                categoriesGrid.querySelectorAll('.category-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // সব সিলেক্ট বাটন রিসেট করুন
+                categoriesGrid.querySelectorAll('.select-btn').forEach(btn => {
+                    btn.textContent = 'সিলেক্ট করুন';
+                    btn.classList.remove('selected');
+                });
+                
+                appState.selectedGroup = null;
+                
+                // ক্যাটাগরি সেকশনে স্ক্রল করুন
+                document.querySelector('.categories-section').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // পেমেন্ট মেথড সিলেক্ট
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    const methodName = method.getAttribute('data-method');
+                    selectPaymentMethod(methodName);
+                });
+            });
+            
+            // ট্রানজেকশন ফর্ম সাবমিট
+            transactionForm.addEventListener('submit', handleTransactionSubmit);
+            
+            // স্ক্রিনশট আপলোড ইভেন্ট
+            screenshotInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileNameDisplay.textContent = this.files[0].name;
+                } else {
+                    fileNameDisplay.textContent = 'কোন ফাইল সিলেক্ট করা হয়নি';
+                }
+            });
+            
+            // মোডাল বন্ধ করুন
+            closeModal.addEventListener('click', () => {
+                confirmationModal.style.display = 'none';
+            });
+            
+            // সাপোর্ট বাটন
+            supportBtn.addEventListener('click', openSupportModal);
+            
+            // সাপোর্ট মোডাল বন্ধ করুন
+            closeSupportModal.addEventListener('click', () => {
+                supportModal.style.display = 'none';
+            });
+            
+            // থিম টগল
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // ট্রান্সলেটর টগল
+            translateToggle.addEventListener('click', toggleTranslator);
+            translatorClose.addEventListener('click', toggleTranslator);
+            translateBtn.addEventListener('click', translateText);
+            
+            // পেমেন্ট স্ট্যাটাস চেকার টগল
+            statusToggle.addEventListener('click', toggleStatusChecker);
+            statusClose.addEventListener('click', toggleStatusChecker);
+            statusButton.addEventListener('click', checkPaymentStatus);
+            
+            // সার্চ টগল
+            searchToggle.addEventListener('click', toggleSearch);
+            
+            // সার্চ ফিল্টার
+            searchBox.addEventListener('input', (e) => {
+                renderGroupCategories(e.target.value);
+            });
+            
+            // FAQ টগল
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    toggleFAQ(answer);
+                });
+            });
+            
+            // মোডালের বাইরে ক্লিক করলে বন্ধ করুন
+            window.addEventListener('click', (e) => {
+                if (e.target === confirmationModal) {
+                    confirmationModal.style.display = 'none';
+                }
+                if (e.target === supportModal) {
+                    supportModal.style.display = 'none';
+                }
+                if (e.target === translatorContainer) {
+                    translatorContainer.classList.remove('active');
+                }
+                if (e.target === statusContainer) {
+                    statusContainer.classList.remove('active');
+                }
+            });
+        }
+        
+        // অ্যাপ্লিকেশন শুরু করুন
+        document.addEventListener('DOMContentLoaded', () => {
+            // লোকাল স্টোরেজ থেকে থিম লোড করুন
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                appState.theme = savedTheme;
+                document.body.setAttribute('data-theme', appState.theme);
+                
+                // আইকন আপডেট করুন
+                const themeIcon = themeToggle.querySelector('i');
+                themeIcon.className = appState.theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+            
+            initApp();
+        });
+    </script>
+</body>
+</html>
+            --gold: #FFD700;
+            --green: #00C851;
+            --blue: #007BFF;
+            --purple: #8E44AD;
+            --orange: #FF9800;
+            --bg-color: #141414;
+            --card-color: #2F2F2F;
+            --text-color: #FFFFFF;
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f5f5f5;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --netflix-dark: #f5f5f5;
+            --netflix-card: #ffffff;
+            --netflix-text: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            transition: var(--transition);
+        }
+        
+        /* হেডার */
+        .header {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            padding: 20px 5%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .theme-toggle, .search-toggle, .translate-toggle, .status-toggle {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover, .search-toggle:hover, .translate-toggle:hover, .status-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--netflix-red);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tagline {
+            color: var(--netflix-gray);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* ভাষা ট্রান্সলেটর */
+        .translator-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--card-color);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            width: 300px;
+        }
+        
+        .translator-container.active {
+            display: block;
+        }
+        
+        .translator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .translator-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .translator-close {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .translator-input, .translator-output {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            margin-bottom: 10px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .translator-button {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+        
+        .translator-button:hover {
+            background: #F40612;
+        }
+        
+        /* পেমেন্ট স্ট্যাটাস চেকার */
+        .status-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--card-color);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            width: 350px;
+        }
+        
+        .status-container.active {
+            display: block;
+        }
+        
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .status-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .status-close {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .status-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .status-button {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            margin-bottom: 15px;
+        }
+        
+        .status-button:hover {
+            background: #F40612;
+        }
+        
+        .status-result {
+            display: none;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .status-result.pending {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+        }
+        
+        .status-result.approved {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+        }
+        
+        .status-result.rejected {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+        
+        .status-details {
+            margin-top: 15px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        
+        .status-details p {
+            margin-bottom: 8px;
+        }
+        
+        /* সার্চ বক্স */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: none;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--netflix-red);
+        }
+        
+        /* সাপোর্ট বাটন */
+        .support-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        
+        .support-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* প্রিমিয়াম গ্রুপ সেকশন */
+        .premium-section {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 40px 5%;
+            text-align: center;
+            margin: 30px 0;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: pulse 4s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        
+        .premium-title {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+            position: relative;
+        }
+        
+        .premium-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .premium-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            width: 150px;
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .feature-text {
+            font-size: 0.9rem;
+        }
+        
+        .contact-info {
+            margin-top: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .telegram-id {
+            background: linear-gradient(135deg, #0088cc, #00a8ff);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        /* প্রোগ্রেস ইন্ডিকেটর */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 10px;
+        }
+        
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--netflix-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .progress-step.active {
+            background: var(--netflix-red);
+        }
+        
+        .progress-step.completed {
+            background: var(--green);
+        }
+        
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 50px;
+            height: 2px;
+            background: var(--netflix-gray);
+            transform: translateY(-50%);
+        }
+        
+        .progress-step:last-child::after {
+            display: none;
+        }
+        
+        .progress-step.completed::after {
+            background: var(--green);
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+        
+        /* বিদেশ থেকে পেমেন্ট সতর্কতা */
+        .foreign-payment-notice {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: center;
+            border-left: 5px solid #ff3838;
+        }
+        
+        .foreign-payment-notice h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .foreign-payment-notice p {
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        /* গ্রুপ ক্যাটাগরি সেকশন */
+        .categories-section {
+            padding: 30px 5%;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            border-left: 4px solid var(--netflix-red);
+            padding-left: 10px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-card {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--netflix-red);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .category-card.selected {
+            border-color: var(--green);
+            box-shadow: 0 0 15px rgba(0,200,81,0.5);
+        }
+        
+        .category-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .category-content {
+            padding: 12px;
+        }
+        
+        .category-title {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .category-price {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .category-description {
+            color: var(--netflix-gray);
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .select-btn {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .select-btn:hover {
+            background: #F40612;
+        }
+        
+        .select-btn.selected {
+            background: var(--green);
+        }
+        
+        /* পেমেন্ট সেকশন */
+        .payment-section {
+            background: rgba(0,0,0,0.7);
+            padding: 30px 5%;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            display: none;
+        }
+        
+        .payment-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-align: center;
+        }
+        
+        .selected-group {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .group-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .group-price {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .payment-method:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--green);
+            background: rgba(0,200,81,0.1);
+        }
+        
+        .payment-method i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .payment-method.bkash i {
+            color: #E2136E;
+        }
+        
+        .payment-method.nagad i {
+            color: #F8A51F;
+        }
+        
+        .payment-method.rocket i {
+            color: #8E44AD;
+        }
+        
+        .payment-method.crypto i {
+            color: #FF9800;
+        }
+        
+        .payment-details {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-number {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .crypto-address {
+            font-size: 0.9rem;
+            word-break: break-all;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .payment-instructions {
+            color: var(--netflix-gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .transaction-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--netflix-gray);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-color);
+        }
+        
+        .screenshot-upload {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border: 2px dashed var(--netflix-gray);
+        }
+        
+        .screenshot-upload h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .screenshot-upload p {
+            color: var(--netflix-gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .file-input-container {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-button {
+            background: var(--netflix-red);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .file-input-button:hover {
+            background: #F40612;
+        }
+        
+        .file-input-container input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: #00A844;
+        }
+        
+        /* কনফার্মেশন মোডাল */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            border: 2px solid var(--green);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background: var(--green);
+            text-align: center;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .close-modal {
+            background: var(--netflix-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* টেস্টিমোনিয়াল সেকশন */
+        .testimonials-section {
+            padding: 40px 5%;
+            background: rgba(0,0,0,0.5);
+            margin: 40px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--netflix-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--netflix-gray);
+        }
+        
+        /* FAQ সেকশন */
+        .faq-section {
+            padding: 40px 5%;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background: var(--card-color);
+        }
+        
+        .faq-question {
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+        
+        /* লোডিং স্পিনার */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--netflix-red);
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* সাপোর্ট মোডাল */
+        .support-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .support-content {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            border: 2px solid var(--blue);
+        }
+        
+        .support-header {
+            padding: 20px;
+            background: var(--blue);
+            text-align: center;
+        }
+        
+        .support-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .support-body {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .support-contact {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: var(--gold);
+        }
+        
+        .support-instructions {
+            color: var(--netflix-gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        /* রেস্পন্সিভ */
+        @media (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .categories-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .premium-title {
+                font-size: 1.8rem;
+            }
+            
+            .premium-subtitle {
+                font-size: 1rem;
+            }
+            
+            .premium-features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .feature {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .header-controls {
+                position: static;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .progress-step::after {
+                width: 30px;
+            }
+            
+            .translator-container, .status-container {
+                width: 90%;
+                right: 5%;
+            }
+        }
+        
+        /* স্ক্রলবার কাস্টমাইজ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--netflix-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--netflix-red);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- হেডার -->
+    <div class="header">
+        <div class="header-controls">
+            <button class="status-toggle" id="status-toggle">
+                <i class="fas fa-search-dollar"></i>
+            </button>
+            <button class="translate-toggle" id="translate-toggle">
+                <i class="fas fa-language"></i>
+            </button>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="search-toggle" id="search-toggle">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>VIP VideoHub</span>
+        </div>
+        <div class="tagline">এক্সক্লুসিভ কন্টেন্টের জন্য প্রিমিয়াম গ্রুপ কিনুন</div>
+    </div>
+    
+    <!-- ভাষা ট্রান্সলেটর -->
+    <div class="translator-container" id="translator-container">
+        <div class="translator-header">
+            <div class="translator-title">বাংলা - ইংরেজি ট্রান্সলেটর</div>
+            <button class="translator-close" id="translator-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <textarea class="translator-input" id="translator-input" placeholder="টেক্সট লিখুন..."></textarea>
+        <button class="translator-button" id="translate-btn">ট্রান্সলেট করুন</button>
+        <textarea class="translator-output" id="translator-output" placeholder="ট্রান্সলেশন এখানে দেখানো হবে..." readonly></textarea>
+    </div>
+    
+    <!-- পেমেন্ট স্ট্যাটাস চেকার -->
+    <div class="status-container" id="status-container">
+        <div class="status-header">
+            <div class="status-title">পেমেন্ট স্ট্যাটাস চেক করুন</div>
+            <button class="status-close" id="status-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <input type="text" class="status-input" id="status-input" placeholder="ট্রানজেকশন আইডি লিখুন...">
+        <button class="status-button" id="status-button">স্ট্যাটাস চেক করুন</button>
+        <div class="status-result" id="status-result">
+            <div id="status-message"></div>
+            <div class="status-details" id="status-details"></div>
+        </div>
+    </div>
+    
+    <!-- সার্চ বক্স -->
+    <div class="search-container" id="search-container">
+        <input type="text" class="search-box" id="search-box" placeholder="গ্রুপ খুঁজুন...">
+    </div>
+    
+    <!-- প্রিমিয়াম সেকশন -->
+    <div class="premium-section">
+        <h2 class="premium-title">প্রিমিয়াম গ্রুপ কিনুন</h2>
+        <p class="premium-subtitle">লাইফটাইম এক্সেস সহ VIP গ্রুপে জয়েন করুন এবং সমস্ত এক্সক্লুসিভ কন্টেন্ট উপভোগ করুন</p>
+        
+        <div class="premium-features">
+            <div class="feature">
+                <i class="fas fa-unlock"></i>
+                <div class="feature-text">সমস্ত লকড কন্টেন্ট আনলকড</div>
+            </div>
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <div class="feature-text">অ্যাড-ফ্রি এক্সপেরিয়েন্স</div>
+            </div>
+            <div class="feature">
+                <i class="fas fa-infinity"></i>
+                <div class="feature-text">লাইফটাইম এক্সেস</div>
+            </div>
+            <div class="feature">
+                <i class="fas fa-star"></i>
+                <div class="feature-text">VIP প্রিয়োরিটি সাপোর্ট</div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <p>গ্রুপ সিলেক্ট করে পেমেন্ট সম্পন্ন করুন</p>
+            <div class="telegram-id">@PremiumSeller</div>
+            <p style="margin-top: 15px; font-size: 1rem; color: var(--gold);">
+                <i class="fas fa-check-circle"></i> প্রিমিয়াম + VIP + লাইফটাইম এক্সেস
+            </p>
+        </div>
+    </div>
+    
+    <!-- প্রোগ্রেস ইন্ডিকেটর -->
+    <div class="progress-indicator" id="progress-indicator">
+        <div class="progress-step active" id="step-1">
+            <span>1</span>
+            <div class="step-label">গ্রুপ সিলেক্ট</div>
+        </div>
+        <div class="progress-step" id="step-2">
+            <span>2</span>
+            <div class="step-label">পেমেন্ট</div>
+        </div>
+        <div class="progress-step" id="step-3">
+            <span>3</span>
+            <div class="step-label">কনফার্ম</div>
+        </div>
+    </div>
+    
+    <!-- বিদেশ থেকে পেমেন্টের জন্য নির্দেশিকা -->
+    <div class="foreign-payment-notice">
+        <h3><i class="fas fa-globe-americas"></i> বিদেশ থেকে পেমেন্ট করছেন?</h3>
+        <p>বিদেশ থেকে টাকা পাঠালে ট্রানজেকশন আইডি পাওয়া যায় না। সেক্ষেত্রে পেমেন্টের স্ক্রিনশট আপলোড করুন।</p>
+    </div>
+    
+    <!-- গ্রুপ ক্যাটাগরি সেকশন -->
+    <div class="categories-section">
+        <h2 class="section-title">প্রিমিয়াম গ্রুপ সিলেক্ট করুন</h2>
+        <div class="categories-grid" id="categories-grid">
+            <!-- ক্যাটাগরি কার্ডগুলি এখানে জেনারেট হবে -->
+        </div>
+    </div>
+    
+    <!-- পেমেন্ট সেকশন -->
+    <div class="payment-section" id="payment-section">
+        <h2 class="payment-title">পেমেন্ট সম্পন্ন করুন</h2>
+        
+        <div class="selected-group">
+            <div class="group-info">
+                <h3 id="selected-group-name">গ্রুপ নাম</h3>
+                <div class="group-price" id="selected-group-price">৳ 0</div>
+            </div>
+            <button class="select-btn" id="change-group-btn">গ্রুপ পরিবর্তন</button>
+        </div>
+        
+        <h3 style="margin-bottom: 15px;">পেমেন্ট মেথড সিলেক্ট করুন</h3>
+        <div class="payment-methods">
+            <div class="payment-method bkash" data-method="bkash">
+                <i class="fas fa-mobile-alt"></i>
+                <div>বিকাশ</div>
+            </div>
+            <div class="payment-method nagad" data-method="nagad">
+                <i class="fas fa-wallet"></i>
+                <div>নগদ</div>
+            </div>
+            <div class="payment-method rocket" data-method="rocket">
+                <i class="fas fa-rocket"></i>
+                <div>রকেট</div>
+            </div>
+            <div class="payment-method crypto" data-method="crypto">
+                <i class="fab fa-bitcoin"></i>
+                <div>Crypto</div>
+            </div>
+        </div>
+        
+        <div class="payment-details" id="payment-details">
+            <div class="payment-number" id="payment-number">01XXXXXXXXX</div>
+            <div class="crypto-address" id="crypto-address" style="display: none;">
+                USDT (TRC20): Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            </div>
+            <div class="payment-instructions" id="payment-instructions">
+                উপরের নাম্বারে সেন্ড মানি অপশন দিয়ে টাকা পাঠান। ট্রানজেকশন আইডি নিচের ফর্মে সাবমিট করুন।
+            </div>
+            
+            <form class="transaction-form" id="transaction-form">
+                <div class="form-group">
+                    <label for="telegram-username">আপনার টেলিগ্রাম ইউজারনেম (@username)</label>
+                    <input type="text" id="telegram-username" placeholder="@username" required>
+                    <small style="color: var(--netflix-gray);">পেমেন্ট কনফার্ম হলে 10-20 মিনিটের মধ্যে এই আইডিতে গ্রুপ লিঙ্ক পাঠানো হবে</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transaction-id">ট্রানজেকশন আইডি (Transaction ID)</label>
+                    <input type="text" id="transaction-id" placeholder="TX123456789">
+                    <small style="color: var(--netflix-gray);">বিদেশ থেকে পাঠালে এটি খালি রাখুন</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sender-number">আপনার নাম্বার (যেখান থেকে পাঠিয়েছেন)</label>
+                    <input type="text" id="sender-number" placeholder="01XXXXXXXXX">
+                </div>
+                
+                <!-- স্ক্রিনশট আপলোড সেকশন -->
+                <div class="screenshot-upload">
+                    <h4><i class="fas fa-camera"></i> বিদেশ থেকে পেমেন্ট করছেন?</h4>
+                    <p>বিদেশ থেকে টাকা পাঠালে ট্রানজেকশন আইডি পাওয়া যায় না। সেক্ষেত্রে পেমেন্টের স্ক্রিনশট আপলোড করুন।</p>
+                    <div class="file-input-container">
+                        <div class="file-input-button">স্ক্রিনশট আপলোড করুন</div>
+                        <input type="file" id="screenshot" accept="image/*">
+                    </div>
+                    <small id="file-name" style="color: var(--netflix-gray); margin-top: 5px; display: block;">কোন ফাইল সিলেক্ট করা হয়নি</small>
+                </div>
+                
+                <button type="submit" class="submit-btn">ট্রানজেকশন কনফার্ম করুন</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- টেস্টিমোনিয়াল সেকশন -->
+    <div class="testimonials-section">
+        <h2 class="section-title">গ্রাহকদের রিভিউ</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">ভালো সার্ভিস, খুব দ্রুত গ্রুপে এড করা হয়েছে। কন্টেন্টগুলোও খুব হাই কোয়ালিটির।</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div class="author-info">
+                        <h4>রাকিব হাসান</h4>
+                        <p>প্রিমিয়াম মুভি গ্রুপ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">বিদেশ থেকে পেমেন্ট করেছি, স্ক্রিনশট আপলোড করার পর ১২ ঘন্টার মধ্যে গ্রুপে এড করা হয়েছে।</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>সাবরিনা আক্তার</h4>
+                        <p>VIP সিরিজ গ্রুপ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">সাপোর্ট খুব ভালো, যেকোনো সমস্যায় সাথে সাথে সাহায্য করে। রিকমেন্ডেড!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div class="author-info">
+                        <h4>আরিফুল ইসলাম</h4>
+                        <p>ক্রিকেট গ্রুপ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ সেকশন -->
+    <div class="faq-section">
+        <h2 class="section-title">সাধারণ প্রশ্নোত্তর</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>গ্রুপে জয়েন হতে কত সময় লাগে?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>পেমেন্ট ভেরিফিকেশনের পর ১০-২০ মিনিটের মধ্যে আপনাকে গ্রুপে এড করা হবে।</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>গ্রুপের এক্সেস কতদিন থাকবে?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>আমাদের সব গ্রুপ লাইফটাইম এক্সেস প্রদান করে। একবার জয়েন করলে চিরতরে এক্সেস পাবেন।</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>পেমেন্টের পর যদি গ্রুপে এড না করা হয়?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>এমন ক্ষেত্রে আমাদের সাপোর্টে যোগাযোগ করুন। আপনার ট্রানজেকশন আইডি দিয়ে মেসেজ করলে আমরা দ্রুত সমাধান করব।</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>কোন পেমেন্ট মেথড গ্রহণযোগ্য?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>বিকাশ, নগদ, রকেট এবং ক্রিপ্টোকারেন্সি (USDT, BTC, ETH) - এই পেমেন্ট মেথড আমরা গ্রহণ করি।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- কনফার্মেশন মোডাল -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">পেমেন্ট সাবমিট হয়েছে!</h3>
+            </div>
+            <div class="modal-body">
+                <p>আপনার পেমেন্ট সফলভাবে সাবমিট হয়েছে। আমাদের টিম ১০-২০ মিনিটের মধ্যে আপনার ট্রানজেকশন ভেরিফাই করে আপনাকে গ্রুপে এড করবে।</p>
+                <p style="margin-top: 15px; color: var(--gold);">গ্রুপ লিঙ্কটি আপনার টেলিগ্রাম আইডিতে পাঠানো হবে।</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--netflix-gray);">ধন্যবাদ!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="close-modal" id="close-modal">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- সাপোর্ট মোডাল -->
+    <div class="support-modal" id="support-modal">
+        <div class="support-content">
+            <div class="support-header">
+                <h3 class="support-title">সাপোর্টে যোগাযোগ করুন</h3>
+            </div>
+            <div class="support-body">
+                <p>যেকোনো সমস্যা বা প্রশ্নের জন্য আমাদের সাথে যোগাযোগ করুন</p>
+                <div class="support-contact">
+                    <i class="fab fa-telegram"></i> @VIPVideoHubSupport
+                </div>
+                <div class="support-contact">
+                    <i class="fas fa-phone"></i> 017XX-XXXXXX
+                </div>
+                <div class="support-instructions">
+                    আমরা ২৪ ঘন্টার মধ্যে আপনার সমস্যার সমাধান করার চেষ্টা করব। আপনার ট্রানজেকশন আইডি বা গ্রুপের নাম উল্লেখ করে মেসেজ করুন।
+                </div>
+                <button class="close-modal" id="close-support-modal">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- লোডিং স্পিনার -->
+    <div class="loading-spinner" id="loading-spinner">
+        <div class="spinner"></div>
+        <p>পেমেন্ট প্রসেস হচ্ছে...</p>
+    </div>
+    
+    <!-- সাপোর্ট বাটন -->
+    <button class="support-btn" id="support-btn">
+        <i class="fas fa-headset"></i> সাপোর্ট
+    </button>
+
+    <script>
+        // Telegram Mini App ইন্টিগ্রেশন
+        let tg = window.Telegram?.WebApp;
+        
+        // গ্রুপ ডেটাবেজ
+        let groupDatabase = [
+            {
+                id: 1,
+                name: "প্রিমিয়াম মুভি গ্রুপ",
+                price: 700,
+                image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বাংলা, ইংরেজি, হিন্দি সব মুভির এক্সেস। নতুন মুভি প্রতিদিন আপডেট। HD কualitas।"
+            },
+            {
+                id: 2,
+                name: "VIP সিরিজ গ্রুপ",
+                price: 800,
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "নেটফ্লিক্স, অ্যামাজন প্রাইম, হটস্টার এর সব সিরিজ। নতুন এপিসোড দ্রুত আপডেট।"
+            },
+            {
+                id: 3,
+                name: "এনিমেশন ও কার্টুন গ্রুপ",
+                price: 500,
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বাচ্চাদের জন্য কার্টুন এবং এনিমেশন মুভি। সবার জন্য উপযোগী কন্টেন্ট।"
+            },
+            {
+                id: 4,
+                name: "ক্রিকেট ও স্পোর্টস গ্রুপ",
+                price: 900,
+                image: "https://images.unsplash.com/photo-1551524164-6ca5c3c1c2f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "লাইভ ক্রিকেট ম্যাচ, হাইলাইটস, সব স্পোর্টস ইভেন্ট। HD স্ট্রিমিং।"
+            },
+            {
+                id: 5,
+                name: "ডকুমেন্টারি গ্রুপ",
+                price: 600,
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বিশ্বের সেরা ডকুমেন্টারি ফিল্ম। শিক্ষামূলক এবং বিনোদনমূলক কন্টেন্ট।"
+            },
+            {
+                id: 6,
+                name: "কমেডি শো গ্রুপ",
+                price: 550,
+                image: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বাংলা, ইংরেজি, হিন্দি কমেডি শো। স্ট্যান্ড-আপ কমেডি এবং সিটকম।"
+            },
+            {
+                id: 7,
+                name: "হরর মুভি গ্রুপ",
+                price: 650,
+                image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "বিশ্বের সেরা হরর মুভি। থ্রিলার এবং সাসপেন্স মুভি কালেকশন।"
+            },
+            {
+                id: 8,
+                name: "একশন মুভি গ্রুপ",
+                price: 750,
+                image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "হাই-অ্যাকশন মুভি কালেকশন। হলিউড, বলিউড এবং বাংলা একশন মুভি।"
+            }
+        ];
+        
+        // পেমেন্ট স্ট্যাটাস ডেটাবেজ (সিমুলেটেড)
+        let paymentStatusDatabase = {
+            "TX123456": { status: "approved", group: "প্রিমিয়াম মুভি গ্রুপ", date: "2023-10-15", amount: "৳ 700" },
+            "TX789012": { status: "pending", group: "VIP সিরিজ গ্রুপ", date: "2023-10-16", amount: "৳ 800" },
+            "TX345678": { status: "rejected", group: "ক্রিকেট ও স্পোর্টস গ্রুপ", date: "2023-10-14", amount: "৳ 900", reason: "ট্রানজেকশন আইডি মেলেনি" }
+        };
+        
+        // পেমেন্ট নাম্বার ডেটাবেজ
+        let paymentNumbers = {
+            bkash: "01712-345678",
+            nagad: "01812-345679",
+            rocket: "01912-345680",
+            crypto: "USDT (TRC20) Address"
+        };
+        
+        // ক্রিপ্টো এড্রেস
+        let cryptoAddresses = {
+            usdt: "Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            btc: "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+            eth: "0x742d35Cc6634C0532925a3b8D4a0d4a4e1a2c3d4"
+        };
+        
+        // অ্যাপ্লিকেশন স্টেট
+        let appState = {
+            selectedGroup: null,
+            selectedPaymentMethod: null,
+            currentStep: 1,
+            theme: 'dark'
+        };
+        
+        // DOM এলিমেন্টস
+        const categoriesGrid = document.getElementById('categories-grid');
+        const paymentSection = document.getElementById('payment-section');
+        const selectedGroupName = document.getElementById('selected-group-name');
+        const selectedGroupPrice = document.getElementById('selected-group-price');
+        const changeGroupBtn = document.getElementById('change-group-btn');
+        const paymentDetails = document.getElementById('payment-details');
+        const paymentNumber = document.getElementById('payment-number');
+        const cryptoAddress = document.getElementById('crypto-address');
+        const paymentInstructions = document.getElementById('payment-instructions');
+        const transactionForm = document.getElementById('transaction-form');
+        const confirmationModal = document.getElementById('confirmation-modal');
+        const closeModal = document.getElementById('close-modal');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const screenshotInput = document.getElementById('screenshot');
+        const fileNameDisplay = document.getElementById('file-name');
+        const supportBtn = document.getElementById('support-btn');
+        const supportModal = document.getElementById('support-modal');
+        const closeSupportModal = document.getElementById('close-support-modal');
+        const themeToggle = document.getElementById('theme-toggle');
+        const searchToggle = document.getElementById('search-toggle');
+        const searchContainer = document.getElementById('search-container');
+        const searchBox = document.getElementById('search-box');
+        const progressIndicator = document.getElementById('progress-indicator');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        const translateToggle = document.getElementById('translate-toggle');
+        const translatorContainer = document.getElementById('translator-container');
+        const translatorClose = document.getElementById('translator-close');
+        const translateBtn = document.getElementById('translate-btn');
+        const translatorInput = document.getElementById('translator-input');
+        const translatorOutput = document.getElementById('translator-output');
+        const statusToggle = document.getElementById('status-toggle');
+        const statusContainer = document.getElementById('status-container');
+        const statusClose = document.getElementById('status-close');
+        const statusButton = document.getElementById('status-button');
+        const statusInput = document.getElementById('status-input');
+        const statusResult = document.getElementById('status-result');
+        const statusMessage = document.getElementById('status-message');
+        const statusDetails = document.getElementById('status-details');
+        
+        // ✅ Telegram বটে ডেটা সেন্ড করার ফাংশন - আপনার API টোকেন বসানো হয়েছে
+        function sendDataToBot(data) {
+            const BOT_API_URL = 'https://api.telegram.org/bot8464311742:AAGPyVCRHlCGNrhLwIfuV3AvH1iF8ZVEpCY/sendMessage';
+            
+            const message = `
+🛒 **নতুন অর্ডার রিসিভ হয়েছে!**
+
+📁 **গ্রুপ:** ${data.group}
+💰 **দাম:** ৳ ${data.price}
+💳 **পেমেন্ট মেথড:** ${data.paymentMethod}
+👤 **টেলিগ্রাম ইউজারনেম:** ${data.telegramUsername}
+📱 **সেন্ডার নাম্বার:** ${data.senderNumber || 'N/A'}
+🆔 **ট্রানজেকশন আইডি:** ${data.transactionId || 'N/A'}
+📸 **স্ক্রিনশট:** ${data.screenshot}
+
+⏰ **টাইমস্ট্যাম্প:** ${new Date().toLocaleString('bn-BD')}
+
+✅ **দ্রষ্টব্য:** পেমেন্ট ভেরিফাই করার পর 10-20 মিনিটের মধ্যে ইউজারনেমে গ্রুপ লিঙ্ক পাঠান
+            `;
+
+            // ✅ আপনার চ্যাট আইডি এখানে বসানো হয়েছে
+            const CHAT_ID = '8384725713';
+
+            fetch(BOT_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => response.json())
+            .then(result => {
+                console.log('বটে মেসেজ পাঠানো হয়েছে:', result);
+                if (result.ok) {
+                    console.log('✅ মেসেজ সফলভাবে পাঠানো হয়েছে!');
+                } else {
+                    console.error('❌ মেসেজ পাঠাতে সমস্যা:', result);
+                }
+            })
+            .catch(error => {
+                console.error('❌ বটে মেসেজ পাঠানোর সমস্যা:', error);
+                
+                // Fallback: Telegram Mini App এর ডেটা সেন্ড
+                if (tg) {
+                    tg.sendData(JSON.stringify(data));
+                    console.log('📱 Telegram Mini App-এ ডেটা সেন্ড করা হয়েছে');
+                }
+            });
+        }
+        
+        // পেমেন্ট স্ট্যাটাস চেক করুন
+        function checkPaymentStatus() {
+            const transactionId = statusInput.value.trim();
+            
+            if (!transactionId) {
+                alert('দয়া করে ট্রানজেকশন আইডি লিখুন');
+                return;
+            }
+            
+            // সিমুলেটেড স্ট্যাটাস চেক (বাস্তবে API কল হবে)
+            const statusData = paymentStatusDatabase[transactionId];
+            
+            if (statusData) {
+                statusResult.style.display = 'block';
+                statusResult.className = 'status-result ' + statusData.status;
+                
+                let message = '';
+                let details = '';
+                
+                if (statusData.status === 'approved') {
+                    message = '<i class="fas fa-check-circle"></i> পেমেন্ট অ্যাপ্রুভড হয়েছে!';
+                    details = `
+                        <p><strong>গ্রুপ:</strong> ${statusData.group}</p>
+                        <p><strong>পরিমাণ:</strong> ${statusData.amount}</p>
+                        <p><strong>তারিখ:</strong> ${statusData.date}</p>
+                        <p><strong>স্ট্যাটাস:</strong> <span style="color: #28a745;">অ্যাপ্রুভড</span></p>
+                        <p style="margin-top: 10px; color: #28a745;">আপনাকে গ্রুপে এড করা হয়েছে। টেলিগ্রামে চেক করুন।</p>
+                    `;
+                } else if (statusData.status === 'pending') {
+                    message = '<i class="fas fa-clock"></i> পেমেন্ট পেন্ডিং আছে';
+                    details = `
+                        <p><strong>গ্রুপ:</strong> ${statusData.group}</p>
+                        <p><strong>পরিমাণ:</strong> ${statusData.amount}</p>
+                        <p><strong>তারিখ:</strong> ${statusData.date}</p>
+                        <p><strong>স্ট্যাটাস:</strong> <span style="color: #ffc107;">পেন্ডিং</span></p>
+                        <p style="margin-top: 10px; color: #ffc107;">আমাদের টিম পেমেন্ট ভেরিফাই করছে। কিছুক্ষণ অপেক্ষা করুন।</p>
+                    `;
+                } else if (statusData.status === 'rejected') {
+                    message = '<i class="fas fa-times-circle"></i> পেমেন্ট রিজেক্ট হয়েছে';
+                    details = `
+                        <p><strong>গ্রুপ:</strong> ${statusData.group}</p>
+                        <p><strong>পরিমাণ:</strong> ${statusData.amount}</p>
+                        <p><strong>তারিখ:</strong> ${statusData.date}</p>
+                        <p><strong>স্ট্যাটাস:</strong> <span style="color: #dc3545;">রিজেক্টেড</span></p>
+                        <p><strong>কারণ:</strong> ${statusData.reason}</p>
+                        <p style="margin-top: 10px; color: #dc3545;">সাপোর্টে যোগাযোগ করুন: @VIPVideoHubSupport</p>
+                    `;
+                }
+                
+                statusMessage.innerHTML = message;
+                statusDetails.innerHTML = details;
+            } else {
+                statusResult.style.display = 'block';
+                statusResult.className = 'status-result rejected';
+                statusMessage.innerHTML = '<i class="fas fa-times-circle"></i> ট্রানজেকশন আইডি পাওয়া যায়নি';
+                statusDetails.innerHTML = `
+                    <p>দয়া করে সঠিক ট্রানজেকশন আইডি লিখুন।</p>
+                    <p>যদি সমস্যা থাকে, সাপোর্টে যোগাযোগ করুন: @VIPVideoHubSupport</p>
+                `;
+            }
+        }
+        
+        // অ্যাপ্লিকেশন ইনিশিয়ালাইজেশন
+        function initApp() {
+            renderGroupCategories();
+            setupEventListeners();
+            updateProgressIndicator();
+            
+            // Telegram Mini App সেটআপ
+            if (tg) {
+                tg.expand();
+                tg.enableClosingConfirmation();
+            }
+        }
+        
+        // গ্রুপ ক্যাটাগরি রেন্ডার
+        function renderGroupCategories(filter = '') {
+            categoriesGrid.innerHTML = '';
+            
+            const filteredGroups = groupDatabase.filter(group => 
+                group.name.toLowerCase().includes(filter.toLowerCase()) ||
+                group.description.toLowerCase().includes(filter.toLowerCase())
+            );
+            
+            if (filteredGroups.length === 0) {
+                categoriesGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--netflix-gray);">কোনো গ্রুপ পাওয়া যায়নি</p>';
+                return;
+            }
+            
+            filteredGroups.forEach(group => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.setAttribute('data-group-id', group.id);
+                
+                categoryCard.innerHTML = `
+                    <img src="${group.image}" alt="${group.name}" class="category-image">
+                    <div class="category-content">
+                        <h3 class="category-title">${group.name}</h3>
+                        <div class="category-price">৳ ${group.price}</div>
+                        <p class="category-description">${group.description}</p>
+                        <button class="select-btn" data-group-id="${group.id}">সিলেক্ট করুন</button>
+                    </div>
+                `;
+                
+                categoriesGrid.appendChild(categoryCard);
+            });
+            
+            // সিলেক্ট বাটনে ইভেন্ট লিসেনার যোগ করুন
+            categoriesGrid.querySelectorAll('.select-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const groupId = parseInt(btn.getAttribute('data-group-id'));
+                    selectGroup(groupId);
+                });
+            });
+            
+            // কার্ড ক্লিক ইভেন্ট
+            categoriesGrid.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const groupId = parseInt(card.getAttribute('data-group-id'));
+                    selectGroup(groupId);
+                });
+            });
+        }
+        
+        // গ্রুপ সিলেক্ট করুন
+        function selectGroup(groupId) {
+            const group = groupDatabase.find(g => g.id === groupId);
+            if (!group) return;
+            
+            appState.selectedGroup = group;
+            appState.currentStep = 2;
+            updateProgressIndicator();
+            
+            // সব কার্ড থেকে সিলেক্টেড ক্লাস সরান
+            categoriesGrid.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // সিলেক্টেড কার্ডে ক্লাস যোগ করুন
+            const selectedCard = categoriesGrid.querySelector(`[data-group-id="${groupId}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('selected');
+                
+                // সিলেক্ট বাটন আপডেট করুন
+                const selectBtn = selectedCard.querySelector('.select-btn');
+                selectBtn.textContent = 'সিলেক্টেড';
+                selectBtn.classList.add('selected');
+            }
+            
+            // পেমেন্ট সেকশন দেখান
+            showPaymentSection();
+        }
+        
+        // পেমেন্ট সেকশন দেখান
+        function showPaymentSection() {
+            if (!appState.selectedGroup) return;
+            
+            selectedGroupName.textContent = appState.selectedGroup.name;
+            selectedGroupPrice.textContent = `৳ ${appState.selectedGroup.price}`;
+            
+            paymentSection.style.display = 'block';
+            
+            // স্ক্রল টু পেমেন্ট সেকশন
+            paymentSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // প্রোগ্রেস ইন্ডিকেটর আপডেট করুন
+        function updateProgressIndicator() {
+            // সব স্টেপ রিসেট করুন
+            [step1, step2, step3].forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // বর্তমান স্টেপ পর্যন্ত কমপ্লিট করুন
+            for (let i = 1; i <= appState.currentStep; i++) {
+                const step = document.getElementById(`step-${i}`);
+                if (i < appState.currentStep) {
+                    step.classList.add('completed');
+                } else if (i === appState.currentStep) {
+                    step.classList.add('active');
+                }
+            }
+        }
+        
+        // পেমেন্ট মেথড সিলেক্ট করুন
+        function selectPaymentMethod(method) {
+            appState.selectedPaymentMethod = method;
+            
+            // সব পেমেন্ট মেথড থেকে সিলেক্টেড ক্লাস সরান
+            paymentMethods.forEach(pm => {
+                pm.classList.remove('selected');
+            });
+            
+            // সিলেক্টেড মেথডে ক্লাস যোগ করুন
+            const selectedMethod = document.querySelector(`[data-method="${method}"]`);
+            if (selectedMethod) {
+                selectedMethod.classList.add('selected');
+            }
+            
+            // পেমেন্ট নাম্বার আপডেট করুন
+            if (method === 'crypto') {
+                paymentNumber.style.display = 'none';
+                cryptoAddress.style.display = 'block';
+                cryptoAddress.innerHTML = `
+                    <strong>USDT (TRC20):</strong> ${cryptoAddresses.usdt}<br>
+                    <strong>BTC:</strong> ${cryptoAddresses.btc}<br>
+                    <strong>ETH:</strong> ${cryptoAddresses.eth}
+                `;
+                paymentInstructions.textContent = 'উপরের ক্রিপ্টো এড্রেসে টাকা পাঠান। ট্রানজেকশন হ্যাশ নিচের ফর্মে সাবমিট করুন।';
+            } else {
+                paymentNumber.style.display = 'block';
+                cryptoAddress.style.display = 'none';
+                paymentNumber.textContent = paymentNumbers[method];
+                paymentInstructions.textContent = 'উপরের নাম্বারে সেন্ড মানি অপশন দিয়ে টাকা পাঠান। ট্রানজেকশন আইডি নিচের ফর্মে সাবমিট করুন।';
+            }
+        }
+        
+        // ট্রানজেকশন ফর্ম সাবমিট
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            
+            const telegramUsername = document.getElementById('telegram-username').value;
+            const transactionId = document.getElementById('transaction-id').value;
+            const senderNumber = document.getElementById('sender-number').value;
+            const screenshotFile = screenshotInput.files[0];
+            
+            if (!telegramUsername) {
+                alert('দয়া করে আপনার টেলিগ্রাম ইউজারনেম প্রদান করুন');
+                return;
+            }
+            
+            if (!telegramUsername.startsWith('@')) {
+                alert('দয়া করে সঠিক টেলিগ্রাম ইউজারনেম দিন (@username ফরম্যাটে)');
+                return;
+            }
+            
+            if (!transactionId && !screenshotFile && appState.selectedPaymentMethod !== 'crypto') {
+                alert('দয়া করে ট্রানজেকশন আইডি অথবা স্ক্রিনশট আপলোড করুন');
+                return;
+            }
+            
+            // লোডিং স্পিনার দেখান
+            loadingSpinner.style.display = 'flex';
+            
+            // Telegram বটে ডেটা সেন্ড করুন
+            sendDataToBot({
+                group: appState.selectedGroup.name,
+                price: appState.selectedGroup.price,
+                paymentMethod: appState.selectedPaymentMethod,
+                telegramUsername: telegramUsername,
+                transactionId: transactionId,
+                senderNumber: senderNumber,
+                screenshot: screenshotFile ? 'uploaded' : 'none'
+            });
+            
+            // সিমুলেটেড ডিলে (বাস্তবে API কল হবে)
+            setTimeout(() => {
+                loadingSpinner.style.display = 'none';
+                appState.currentStep = 3;
+                updateProgressIndicator();
+                
+                // কনফার্মেশন মোডাল দেখান
+                confirmationModal.style.display = 'flex';
+                
+                // ফর্ম রিসেট করুন
+                transactionForm.reset();
+                fileNameDisplay.textContent = 'কোন ফাইল সিলেক্ট করা হয়নি';
+            }, 2000);
+        }
+        
+        // ট্রান্সলেটর ফাংশন
+        function translateText() {
+            const text = translatorInput.value.trim();
+            if (!text) {
+                translatorOutput.value = 'দয়া করে টেক্সট লিখুন...';
+                return;
+            }
+            
+            // সিমুলেটেড ট্রান্সলেশন (বাস্তবে API ব্যবহার করবেন)
+            const isBangla = /[অ-হ]/.test(text);
+            
+            if (isBangla) {
+                // বাংলা থেকে ইংরেজি ট্রান্সলেশন (সিমুলেটেড)
+                translatorOutput.value = 'Translation: ' + text + ' (This is a simulated translation)';
+            } else {
+                // ইংরেজি থেকে বাংলা ট্রান্সলেশন (সিমুলেটেড)
+                translatorOutput.value = 'ট্রান্সলেশন: ' + text + ' (এটি একটি সিমুলেটেড ট্রান্সলেশন)';
+            }
+        }
+        
+        // থিম টগল করুন
+        function toggleTheme() {
+            appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', appState.theme);
+            
+            // আইকন আপডেট করুন
+            const themeIcon = themeToggle.querySelector('i');
+            themeIcon.className = appState.theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            
+            // লোকাল স্টোরেজে সেভ করুন
+            localStorage.setItem('theme', appState.theme);
+        }
+        
+        // ট্রান্সলেটর টগল করুন
+        function toggleTranslator() {
+            translatorContainer.classList.toggle('active');
+        }
+        
+        // পেমেন্ট স্ট্যাটাস চেকার টগল করুন
+        function toggleStatusChecker() {
+            statusContainer.classList.toggle('active');
+        }
+        
+        // সার্চ টগল করুন
+        function toggleSearch() {
+            searchContainer.style.display = searchContainer.style.display === 'block' ? 'none' : 'block';
+            
+            if (searchContainer.style.display === 'block') {
+                searchBox.focus();
+            }
+        }
+        
+        // FAQ টগল করুন
+        function toggleFAQ(answer) {
+            answer.classList.toggle('active');
+            
+            const icon = answer.previousElementSibling.querySelector('i');
+            icon.className = answer.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+        }
+        
+        // সাপোর্ট মোডাল খুলুন
+        function openSupportModal() {
+            supportModal.style.display = 'flex';
+        }
+        
+        // ইভেন্ট লিসেনার সেটআপ
+        function setupEventListeners() {
+            // গ্রুপ পরিবর্তন বাটন
+            changeGroupBtn.addEventListener('click', () => {
+                paymentSection.style.display = 'none';
+                appState.currentStep = 1;
+                updateProgressIndicator();
+                
+                // সব কার্ড থেকে সিলেক্টেড ক্লাস সরান
+                categoriesGrid.querySelectorAll('.category-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // সব সিলেক্ট বাটন রিসেট করুন
+                categoriesGrid.querySelectorAll('.select-btn').forEach(btn => {
+                    btn.textContent = 'সিলেক্ট করুন';
+                    btn.classList.remove('selected');
+                });
+                
+                appState.selectedGroup = null;
+                
+                // ক্যাটাগরি সেকশনে স্ক্রল করুন
+                document.querySelector('.categories-section').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // পেমেন্ট মেথড সিলেক্ট
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    const methodName = method.getAttribute('data-method');
+                    selectPaymentMethod(methodName);
+                });
+            });
+            
+            // ট্রানজেকশন ফর্ম সাবমিট
+            transactionForm.addEventListener('submit', handleTransactionSubmit);
+            
+            // স্ক্রিনশট আপলোড ইভেন্ট
+            screenshotInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileNameDisplay.textContent = this.files[0].name;
+                } else {
+                    fileNameDisplay.textContent = 'কোন ফাইল সিলেক্ট করা হয়নি';
+                }
+            });
+            
+            // মোডাল বন্ধ করুন
+            closeModal.addEventListener('click', () => {
+                confirmationModal.style.display = 'none';
+            });
+            
+            // সাপোর্ট বাটন
+            supportBtn.addEventListener('click', openSupportModal);
+            
+            // সাপোর্ট মোডাল বন্ধ করুন
+            closeSupportModal.addEventListener('click', () => {
+                supportModal.style.display = 'none';
+            });
+            
+            // থিম টগল
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // ট্রান্সলেটর টগল
+            translateToggle.addEventListener('click', toggleTranslator);
+            translatorClose.addEventListener('click', toggleTranslator);
+            translateBtn.addEventListener('click', translateText);
+            
+            // পেমেন্ট স্ট্যাটাস চেকার টগল
+            statusToggle.addEventListener('click', toggleStatusChecker);
+            statusClose.addEventListener('click', toggleStatusChecker);
+            statusButton.addEventListener('click', checkPaymentStatus);
+            
+            // সার্চ টগল
+            searchToggle.addEventListener('click', toggleSearch);
+            
+            // সার্চ ফিল্টার
+            searchBox.addEventListener('input', (e) => {
+                renderGroupCategories(e.target.value);
+            });
+            
+            // FAQ টগল
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    toggleFAQ(answer);
+                });
+            });
+            
+            // মোডালের বাইরে ক্লিক করলে বন্ধ করুন
+            window.addEventListener('click', (e) => {
+                if (e.target === confirmationModal) {
+                    confirmationModal.style.display = 'none';
+                }
+                if (e.target === supportModal) {
+                    supportModal.style.display = 'none';
+                }
+                if (e.target === translatorContainer) {
+                    translatorContainer.classList.remove('active');
+                }
+                if (e.target === statusContainer) {
+                    statusContainer.classList.remove('active');
+                }
+            });
+        }
+        
+        // অ্যাপ্লিকেশন শুরু করুন
+        document.addEventListener('DOMContentLoaded', () => {
+            // লোকাল স্টোরেজ থেকে থিম লোড করুন
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                appState.theme = savedTheme;
+                document.body.setAttribute('data-theme', appState.theme);
+                
+                // আইকন আপডেট করুন
+                const themeIcon = themeToggle.querySelector('i');
+                themeIcon.className = appState.theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+            
+            initApp();
+        });
+    </script>
+</body>
+</html>
